@@ -225,23 +225,6 @@ if (!telegramApp) {
             await apiRequest(`/api/invites/${invite.id}`, { method: "DELETE" });
             await refreshManagementLists();
           } catch (error) {
-            if (error.code === "owner_id_not_configured" && telegramApp.initData) {
-              try {
-                const identity = await apiRequest("/api/telegram-id", {
-                  method: "POST",
-                  authenticated: false,
-                  body: { initData: telegramApp.initData }
-                });
-                setConnectionMessage(
-                  `Добавьте ваш Telegram ID ${identity.telegramId} в переменную OWNER_TELEGRAM_ID Worker.`,
-                  "error"
-                );
-                return;
-              } catch (identityError) {
-                setConnectionMessage(identityError.message, "error");
-                return;
-              }
-            }
             setConnectionMessage(error.message, "error");
           }
         }
@@ -285,6 +268,23 @@ if (!telegramApp) {
       );
       await refreshManagementLists();
     } catch (error) {
+      if (error.code === "owner_id_not_configured" && telegramApp.initData) {
+        try {
+          const identity = await apiRequest("/api/telegram-id", {
+            method: "POST",
+            authenticated: false,
+            body: { initData: telegramApp.initData }
+          });
+          setConnectionMessage(
+            `Добавьте ваш Telegram ID ${identity.telegramId} в переменную OWNER_TELEGRAM_ID Worker.`,
+            "error"
+          );
+          return;
+        } catch (identityError) {
+          setConnectionMessage(identityError.message, "error");
+          return;
+        }
+      }
       setConnectionMessage(error.message, "error");
     }
   }
