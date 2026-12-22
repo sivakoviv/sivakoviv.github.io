@@ -42,7 +42,7 @@
                 <h3>Погода и время</h3>
                 <p>Погодная анимация и местное время</p>
               </div>
-              <button class="select-button" type="button" disabled>Выбрать</button>
+              <button class="select-button" type="button" data-mode="weather" disabled>Выбрать</button>
             </article>
             <article class="mode-card">
               <div class="mode-icon snow-icon" aria-hidden="true">❄</div>
@@ -50,7 +50,7 @@
                 <h3>Снегопад</h3>
                 <p>Снежинки и клеточный автомат</p>
               </div>
-              <button class="select-button" type="button" disabled>Выбрать</button>
+              <button class="select-button" type="button" data-mode="snowfall" disabled>Выбрать</button>
             </article>
             <article class="mode-card">
               <div class="mode-icon fire-icon" aria-hidden="true">♨</div>
@@ -58,11 +58,11 @@
                 <h3>Камин</h3>
                 <p>Пламя и летящие искры</p>
               </div>
-              <button class="select-button" type="button" disabled>Выбрать</button>
+              <button class="select-button" type="button" data-mode="fireplace" disabled>Выбрать</button>
             </article>
           </div>
 
-          <p class="info-note">Команды включим после настройки защищённого backend и MQTT.</p>
+          <p class="info-note" id="device-status">Поиск устройства…</p>
         </section>
 
         <section class="screen" id="screen-draw" aria-labelledby="draw-title" hidden>

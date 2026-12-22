@@ -89,6 +89,9 @@ if (!telegramApp) {
   const copyInviteButton = document.getElementById("copy-invite");
   const usersList = document.getElementById("users-list");
   const invitesList = document.getElementById("invites-list");
+  const deviceStatus = document.getElementById("device-status");
+  const modeButtons = Array.from(document.querySelectorAll("[data-mode]"));
+  let selectedDeviceId = null;
 
   function setConnectionMessage(message, state) {
     connectionMessage.textContent = message;
@@ -105,6 +108,11 @@ if (!telegramApp) {
       origin_not_allowed: "Запрос отклонён: адрес Mini App не разрешён в backend.",
       telegram_data_expired: "Данные Telegram устарели. Закройте и снова откройте Mini App.",
       session_invalid_or_expired: "Сессия истекла. Закройте и снова откройте Mini App.",
+      mqtt_not_configured: "Секреты backend MQTT ещё не настроены.",
+      mqtt_connect_timeout: "EMQX не ответил вовремя.",
+      mqtt_connection_rejected: "EMQX отклонил MQTT-подключение backend.",
+      invalid_mode: "Этот режим не поддерживается устройством.",
+      device_not_found: "Устройство не найдено в реестре.",
       internal_error: "В backend произошла ошибка. Попробуйте позже."
     };
     return messages[code] || "Не удалось связаться с backend. Проверьте настройки Worker.";
@@ -162,6 +170,69 @@ if (!telegramApp) {
       row.append(button);
     }
     container.append(row);
+  }
+
+  async function refreshDevices() {
+    const data = await apiRequest("/api/devices");
+    const device = data.devices.find((item) => item.id === "matrix-001") ||
+      data.devices[0];
+    selectedDeviceId = device ? device.id : null;
+
+    for (const button of modeButtons) {
+      button.disabled = !selectedDeviceId;
+    }
+
+    if (!device) {
+      deviceStatus.textContent =
+        "Устройство не найдено в реестре. Добавьте его в D1.";
+      return;
+    }
+
+    const lastMode = device.last_mode;
+    if (lastMode) {
+      for (const button of modeButtons) {
+        button.textContent =
+          button.dataset.mode === lastMode ? "Выбрано" : "Выбрать";
+      }
+    }
+    deviceStatus.textContent = `${device.name} · ${device.last_seen_at ? "на связи" : "ожидание подключения"}`;
+  }
+
+  async function sendMode(mode, button) {
+    if (!selectedDeviceId || button.disabled) {
+      return;
+    }
+    const previousText = button.textContent;
+    button.disabled = true;
+    button.textContent = "Отправка…";
+    setConnectionMessage("Отправка команды MQTT…", "pending");
+    try {
+      const result = await apiRequest(
+        `/api/devices/${encodeURIComponent(selectedDeviceId)}/command`,
+        { method: "POST", body: { mode } }
+      );
+      for (const modeButton of modeButtons) {
+        modeButton.textContent =
+          modeButton.dataset.mode === result.mode ? "Выбрано" : "Выбрать";
+      }
+      setConnectionMessage(
+        `Команда ${result.mode} отправлена устройству ${result.deviceId}`,
+        "connected"
+      );
+    } catch (error) {
+      setConnectionMessage(error.message, "error");
+      button.textContent = previousText;
+    } finally {
+      for (const modeButton of modeButtons) {
+        modeButton.disabled = !selectedDeviceId;
+      }
+    }
+  }
+
+  for (const button of modeButtons) {
+    button.addEventListener("click", () => {
+      sendMode(button.dataset.mode, button);
+    });
   }
 
   function confirmAction(message) {
@@ -267,6 +338,7 @@ if (!telegramApp) {
         "connected"
       );
       await refreshManagementLists();
+      await refreshDevices();
     } catch (error) {
       if (error.code === "owner_id_not_configured" && telegramApp.initData) {
         try {
