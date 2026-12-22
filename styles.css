@@ -1,0 +1,383 @@
+:root {
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--tg-theme-bg-color, #111827);
+  color: var(--tg-theme-text-color, #f3f4f6);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --surface: var(--tg-theme-secondary-bg-color, #1b2535);
+  --muted: var(--tg-theme-hint-color, #9aa8bb);
+  --accent: var(--tg-theme-button-color, #4f8cff);
+  --line: rgba(148, 163, 184, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(59, 130, 246, 0.14), transparent 38%),
+    var(--tg-theme-bg-color, #111827);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.app-shell {
+  width: min(100%, 560px);
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 22px 18px 100px;
+}
+
+.app-header,
+.section-heading,
+.mode-card,
+.editor-toolbar,
+.editor-footer,
+.role-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.app-header {
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #8da7cf;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+
+h2 {
+  margin-bottom: 0;
+  font-size: 25px;
+  letter-spacing: -0.04em;
+}
+
+h3 {
+  margin-bottom: 5px;
+  font-size: 15px;
+}
+
+.device-badge {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #b7c8e2;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.connection-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 28px;
+  padding: 11px 13px;
+  border: 1px solid rgba(99, 142, 204, 0.2);
+  border-radius: 13px;
+  background: rgba(59, 130, 246, 0.08);
+  color: #b9c9df;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #f0ad4e;
+  box-shadow: 0 0 10px rgba(240, 173, 78, 0.4);
+}
+
+.section-heading {
+  margin-bottom: 18px;
+}
+
+.mode-list {
+  display: grid;
+  gap: 10px;
+}
+
+.mode-card,
+.role-card {
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+}
+
+.mode-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.weather-icon {
+  background: rgba(244, 180, 67, 0.14);
+  color: #f5bd55;
+}
+
+.snow-icon {
+  background: rgba(91, 174, 255, 0.14);
+  color: #7bc2ff;
+}
+
+.fire-icon {
+  background: rgba(255, 104, 67, 0.14);
+  color: #ff8860;
+}
+
+.mode-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.mode-copy p,
+.role-card p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.select-button,
+.secondary-button,
+.primary-button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.select-button,
+.primary-button {
+  background: var(--accent);
+  color: #fff;
+}
+
+.secondary-button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--tg-theme-text-color, #f3f4f6);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.44;
+}
+
+.info-note {
+  margin: 16px 2px 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.editor-toolbar {
+  margin-bottom: 12px;
+}
+
+.color-control {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.color-control input {
+  width: 38px;
+  height: 34px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.matrix-frame {
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #0a101b;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.35);
+}
+
+.pixel-grid {
+  display: grid;
+  grid-template-columns: repeat(32, minmax(0, 1fr));
+  gap: 2px;
+  touch-action: manipulation;
+}
+
+.pixel {
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 2px;
+  background: #111827;
+}
+
+.pixel:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #8ebaff;
+  outline-offset: 2px;
+}
+
+.editor-footer {
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.editor-footer span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.empty-state {
+  display: grid;
+  min-height: 230px;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  border: 1px dashed rgba(148, 163, 184, 0.3);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 16px;
+  background: var(--surface);
+  color: #89b5ff;
+  font-size: 26px;
+}
+
+.empty-state p {
+  max-width: 330px;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.role-card {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.role-avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(79, 140, 255, 0.2);
+  color: #a9cbff;
+  font-weight: 800;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(17, 24, 39, 0.94);
+  backdrop-filter: blur(16px);
+}
+
+.nav-button {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.nav-button span:first-child {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.nav-button.is-active {
+  color: #91baff;
+}
+
+.screen[hidden] {
+  display: none;
+}
+
+@media (max-width: 370px) {
+  .app-shell {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .mode-card {
+    gap: 8px;
+    padding: 11px;
+  }
+
+  .select-button {
+    padding: 0 8px;
+  }
+
+  .pixel-grid {
+    gap: 1px;
+  }
+}

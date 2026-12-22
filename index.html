@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111827">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>LedMatrix — управление</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">LED MATRIX</p>
+          <h1>Панель управления</h1>
+        </div>
+        <span class="device-badge">ESP32-C3</span>
+      </header>
+
+      <div class="connection-banner" role="status" id="connection-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="connection-message">Подключение к устройству появится на следующем этапе</span>
+      </div>
+
+      <main>
+        <section class="screen is-active" id="screen-modes" aria-labelledby="modes-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">УСТРОЙСТВО</p>
+              <h2 id="modes-title">Режимы</h2>
+            </div>
+          </div>
+
+          <div class="mode-list">
+            <article class="mode-card">
+              <div class="mode-icon weather-icon" aria-hidden="true">☀</div>
+              <div class="mode-copy">
+                <h3>Погода и время</h3>
+                <p>Погодная анимация и местное время</p>
+              </div>
+              <button class="select-button" type="button" disabled>Выбрать</button>
+            </article>
+            <article class="mode-card">
+              <div class="mode-icon snow-icon" aria-hidden="true">❄</div>
+              <div class="mode-copy">
+                <h3>Снегопад</h3>
+                <p>Снежинки и клеточный автомат</p>
+              </div>
+              <button class="select-button" type="button" disabled>Выбрать</button>
+            </article>
+            <article class="mode-card">
+              <div class="mode-icon fire-icon" aria-hidden="true">♨</div>
+              <div class="mode-copy">
+                <h3>Камин</h3>
+                <p>Пламя и летящие искры</p>
+              </div>
+              <button class="select-button" type="button" disabled>Выбрать</button>
+            </article>
+          </div>
+
+          <p class="info-note">Команды включим после настройки защищённого backend и MQTT.</p>
+        </section>
+
+        <section class="screen" id="screen-draw" aria-labelledby="draw-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PIXEL ART</p>
+              <h2 id="draw-title">Рисование</h2>
+            </div>
+          </div>
+
+          <div class="editor-toolbar">
+            <label class="color-control">
+              <span>Цвет кисти</span>
+              <input id="brush-color" type="color" value="#3b82f6">
+            </label>
+            <button class="secondary-button" id="clear-canvas" type="button">Очистить</button>
+          </div>
+          <div class="matrix-frame">
+            <div class="pixel-grid" id="pixel-grid" role="grid" aria-label="Холст 32 на 16 пикселей"></div>
+          </div>
+          <div class="editor-footer">
+            <span>32 × 16 · 512 пикселей</span>
+            <button class="primary-button" type="button" disabled>Отправить на матрицу</button>
+          </div>
+          <p class="info-note">Рисунок можно редактировать здесь; отправка станет доступна после подключения backend.</p>
+        </section>
+
+        <section class="screen" id="screen-library" aria-labelledby="library-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ВАША КОЛЛЕКЦИЯ</p>
+              <h2 id="library-title">Медиатека</h2>
+            </div>
+            <button class="primary-button" type="button" disabled>Добавить</button>
+          </div>
+          <div class="empty-state">
+            <div class="empty-icon" aria-hidden="true">▧</div>
+            <h3>Пока здесь пусто</h3>
+            <p>Загруженные картинки и анимации появятся здесь. Хранение будет в Cloudflare R2, а файлы устройства будет загружать по защищённой ссылке.</p>
+          </div>
+        </section>
+
+        <section class="screen" id="screen-users" aria-labelledby="users-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ДОСТУП</p>
+              <h2 id="users-title">Пользователи</h2>
+            </div>
+            <button class="primary-button" type="button" disabled>Пригласить</button>
+          </div>
+          <div class="role-card">
+            <div class="role-avatar" aria-hidden="true">A</div>
+            <div>
+              <h3>Администраторы</h3>
+              <p>Приглашённые пользователи получат полные права. Ссылки будут одноразовыми и с ограниченным сроком действия.</p>
+            </div>
+          </div>
+          <p class="info-note">Управление приглашениями включим после проверки Telegram-подписи в Cloudflare Worker.</p>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Разделы приложения">
+        <button class="nav-button is-active" type="button" data-screen="modes" aria-current="page">
+          <span aria-hidden="true">◈</span><span>Режимы</span>
+        </button>
+        <button class="nav-button" type="button" data-screen="draw">
+          <span aria-hidden="true">▦</span><span>Рисунок</span>
+        </button>
+        <button class="nav-button" type="button" data-screen="library">
+          <span aria-hidden="true">▣</span><span>Медиа</span>
+        </button>
+        <button class="nav-button" type="button" data-screen="users">
+          <span aria-hidden="true">♙</span><span>Доступ</span>
+        </button>
+      </nav>
+    </div>
+  </body>
+</html>
