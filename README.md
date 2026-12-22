@@ -1,10 +1,9 @@
 # LedMatrix Telegram Mini App
 
-Static Telegram Mini App frontend for the ESP32-C3 LED matrix project.
+Telegram Mini App frontend for the ESP32-C3 LED matrix project.
 
-The current branch contains an interface prototype only. Device commands,
-Telegram authorization, invitations, and media storage stay disabled until the
-Cloudflare Worker and EMQX integration are implemented.
+Telegram authorization and administrator invitations use the Cloudflare Worker.
+Device commands and media storage remain disabled until the EMQX and R2 stages.
 
 ## Security
 
@@ -12,9 +11,11 @@ Cloudflare Worker and EMQX integration are implemented.
   repository.
 - Treat Telegram Web App data as untrusted in the browser. The Worker must verify
   `initData` before authorizing any operation.
+- The access token stays in page memory and is never written to browser storage.
 - Keep media private in R2; the Worker will issue short-lived access links.
 
 ## Preview
 
-Open `index.html` in a browser. The pixel editor works locally in the page;
-device actions are intentionally disabled until the backend is ready.
+Open `index.html` in a browser for a visual preview. Authentication requires
+opening the published page inside Telegram. Device actions remain intentionally
+disabled until the MQTT device-control stage.

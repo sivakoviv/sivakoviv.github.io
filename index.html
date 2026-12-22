@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#111827">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://telegram.org; style-src 'self'; img-src 'self' data:; connect-src 'self' https://ledmatrix-api.matrix-control.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
     <title>LedMatrix — управление</title>
     <link rel="stylesheet" href="./styles.css">
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -22,7 +23,7 @@
 
       <div class="connection-banner" role="status" id="connection-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span id="connection-message">Подключение к устройству появится на следующем этапе</span>
+        <span id="connection-message">Проверка доступа Telegram</span>
       </div>
 
       <main>
@@ -110,7 +111,7 @@
               <p class="eyebrow">ДОСТУП</p>
               <h2 id="users-title">Пользователи</h2>
             </div>
-            <button class="primary-button" type="button" disabled>Пригласить</button>
+            <button class="primary-button" id="invite-user" type="button" disabled>Создать приглашение</button>
           </div>
           <div class="role-card">
             <div class="role-avatar" aria-hidden="true">A</div>
@@ -119,7 +120,20 @@
               <p>Приглашённые пользователи получат полные права. Ссылки будут одноразовыми и с ограниченным сроком действия.</p>
             </div>
           </div>
-          <p class="info-note">Управление приглашениями включим после проверки Telegram-подписи в Cloudflare Worker.</p>
+          <div class="invite-result" id="invite-result" hidden>
+            <p id="invite-feedback" role="status" aria-live="polite"></p>
+            <textarea id="invite-url" rows="3" readonly aria-label="Ссылка-приглашение"></textarea>
+            <button class="secondary-button" id="copy-invite" type="button">Скопировать ссылку</button>
+          </div>
+          <h3 class="list-heading">Администраторы</h3>
+          <div class="management-list" id="users-list" aria-live="polite">
+            <p class="muted-copy">Список появится после авторизации.</p>
+          </div>
+          <h3 class="list-heading">Активные приглашения</h3>
+          <div class="management-list" id="invites-list" aria-live="polite">
+            <p class="muted-copy">Пока нет активных приглашений.</p>
+          </div>
+          <p class="info-note">Доступ защищён подписью Telegram и короткоживущей сессией.</p>
         </section>
       </main>
 
