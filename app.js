@@ -111,10 +111,15 @@ if (!telegramApp) {
       mqtt_not_configured: "Секреты backend MQTT ещё не настроены.",
       mqtt_connect_timeout: "EMQX не ответил вовремя.",
       mqtt_connection_rejected: "EMQX отклонил MQTT-подключение backend.",
+      mqtt_bad_credentials:
+        "EMQX отклонил имя или пароль backend-учётки MQTT.",
       invalid_mode: "Этот режим не поддерживается устройством.",
       device_not_found: "Устройство не найдено в реестре.",
       internal_error: "В backend произошла ошибка. Попробуйте позже."
     };
+    if (code && code.startsWith("mqtt_connection_rejected_code_")) {
+      return "EMQX отклонил MQTT-подключение backend.";
+    }
     return messages[code] || "Не удалось связаться с backend. Проверьте настройки Worker.";
   }
 
